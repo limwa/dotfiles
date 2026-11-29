@@ -1,6 +1,6 @@
 {
   user,
-  self,
+  inputs,
   pkgs,
   ...
 }:
@@ -27,7 +27,7 @@
         }
       '';
 
-      # package = self.inputs.direnv-instant.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # package = inputs.direnv-instant.packages.${pkgs.stdenv.hostPlatform.system}.default;
     };
   };
 }

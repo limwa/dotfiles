@@ -1,11 +1,11 @@
 {
   lib,
-  self,
+  inputs,
   pkgs,
   ...
 }:
 let
-  lanzaboote = self.inputs.lanzaboote;
+  lanzaboote = inputs.lanzaboote;
 in
 {
   # Secure Boot

@@ -1,55 +1,11 @@
 {
   description = "A flake for my NixOS configurations";
 
-  inputs = {
-    # Nixpkgs (NixOS unstable)
-    nixpkgs.url = "github:limwa/nixpkgs/dotfiles";
-
-    # Agenix
-    agenix.url = "github:ryantm/agenix";
-    agenix.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Direnv Instant
-    direnv-instant.url = "github:Mic92/direnv-instant";
-    direnv-instant.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Disko
-    disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Home Manager
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Lanzaboote (doesn't follow nixpkgs to ensure stability)
-    lanzaboote.url = "github:nix-community/lanzaboote/v1.1.0";
-    # lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Nix Alien
-    nix-alien.url = "github:thiagokokada/nix-alien";
-    nix-alien.inputs.nixpkgs.follows = "nixpkgs";
-    nix-alien.inputs.nix-index-database.follows = "nix-index-database";
-
-    # NixOS Hardware
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-
-    # Nix Index Database
-    nix-index-database.url = "github:nix-community/nix-index-database";
-    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Flake Utils
-    utils.url = "github:limwa/nix-flake-utils";
-  };
-
   outputs =
-    {
-      self,
-      nixpkgs,
-      disko,
-      nix-index-database,
-      utils,
-      ...
-    }:
+    { self, ... }@args:
+      let inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      inherit (inputs) utils nixpkgs nix-index-database disko;
+    in
     utils.lib.mkFlakeWith
       {
         forEachSystem = system: {
@@ -300,7 +256,7 @@
                     modules = commonModules;
 
                     specialArgs = self.commonArgs // {
-                      inherit self system;
+                      inherit self inputs system;
                     };
                   }
 

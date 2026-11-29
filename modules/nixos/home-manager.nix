@@ -1,10 +1,10 @@
 {
   lib,
-  self,
+  inputs,
   ...
 }:
 let
-  home-manager = self.inputs.home-manager;
+  home-manager = inputs.home-manager;
 in
 {
   # Home Manager

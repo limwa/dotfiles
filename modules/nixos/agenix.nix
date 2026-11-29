@@ -1,13 +1,13 @@
 # Agenix
 # https://github.com/ryantm/agenix
 {
-  self,
+  inputs,
   system,
   secrets,
   ...
 }:
 let
-  agenix = self.inputs.agenix;
+  agenix = inputs.agenix;
 in
 {
   # Enable agenix and install CLI

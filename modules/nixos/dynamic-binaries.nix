@@ -1,5 +1,5 @@
 {
-  self,
+  inputs,
   system,
   pkgs,
   ...
@@ -9,7 +9,7 @@
   # https://github.com/thiagokokada/nix-alien
 
   environment.systemPackages = [
-    self.inputs.nix-alien.packages.${system}.nix-alien
+    inputs.nix-alien.packages.${system}.nix-alien
 
     # steam-run is another way of running unpatched binaries on NixOS.
     pkgs.steam-run

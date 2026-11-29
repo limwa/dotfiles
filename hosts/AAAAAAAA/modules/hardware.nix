@@ -1,12 +1,12 @@
 {
   config,
-  self,
+  inputs,
   lib,
   pkgs,
   ...
 }:
 let
-  nixos-hardware = self.inputs.nixos-hardware;
+  nixos-hardware = inputs.nixos-hardware;
 
   # Internal mic (Realtek ALC257 DMIC, node 0x12): PipeWire spreads the input
   # volume over "Capture" (-17.25..+30 dB) and then "Internal Mic Boost"
