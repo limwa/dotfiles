@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+nix run --accept-flake-config github:manic-systems/tack/056d382c19034d8f17035036da280d33b684319a#tack -- "$@"
