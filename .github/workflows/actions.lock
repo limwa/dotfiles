@@ -3,10 +3,10 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/update-flake-lock.yaml':
+    '.github/workflows/update-lockfile.yaml':
         - 'actions/checkout@v7.0.1'
         - 'determinatesystems/nix-installer-action@main'
-        - 'determinatesystems/update-flake-lock@main'
+        - 'limwa/update-tack-pins-lock@main'
         - 'thollander/actions-comment-pull-request@v3.0.1'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -19,40 +19,22 @@ dependencies:
         commit: 'sha1-2dc316deee8e90f13e1a351ab510b4d5bc0c82cd'
         owner_id: 1951866
         repo_id: 260488959
-    'damianreeves/write-file-action@6929a9a6d1807689191dcc8bbe62b54d70a32b42':
-        ref: 'v1.3'
-        commit: 'sha1-6929a9a6d1807689191dcc8bbe62b54d70a32b42'
-        owner_id: 957246
-        repo_id: 258052107
     'determinatesystems/nix-installer-action@main':
         ref: 'main'
         commit: 'sha1-2cb76beab460be7e44442c7ebdcbc30b638416df'
         owner_id: 80991770
         repo_id: 588678074
-    'determinatesystems/update-flake-lock@main':
+    'limwa/update-tack-pins-lock@main':
         ref: 'main'
-        commit: 'sha1-94ec8663aab64b7339b58aae321906a0e3b9f01f'
-        owner_id: 80991770
-        repo_id: 418625766
+        commit: 'sha1-544e2b95b40593a226fdad13d5aa27f21185b594'
+        owner_id: 13498603
+        repo_id: 1478271451
         uses:
             - 'crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd'
-            - 'damianreeves/write-file-action@6929a9a6d1807689191dcc8bbe62b54d70a32b42'
-            - 'juliangruber/read-file-action@271ff311a4947af354c6abcd696a306553b9ec18'
-            - 'pedrolamas/handlebars-action@2995d7eadacbc8f2f6ab8431a01d84a5fa3b8bb4'
-            - 'peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1'
-    'juliangruber/read-file-action@271ff311a4947af354c6abcd696a306553b9ec18':
-        ref: 'v1.1.8'
-        commit: 'sha1-271ff311a4947af354c6abcd696a306553b9ec18'
-        owner_id: 10247
-        repo_id: 244608449
-    'pedrolamas/handlebars-action@2995d7eadacbc8f2f6ab8431a01d84a5fa3b8bb4':
-        ref: 'v2.4.0'
-        commit: 'sha1-2995d7eadacbc8f2f6ab8431a01d84a5fa3b8bb4'
-        owner_id: 85504
-        repo_id: 304154389
-    'peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1':
-        ref: 'v8.1.1'
-        commit: 'sha1-5f6978faf089d4d20b00c7766989d076bb2fc7f1'
+            - 'peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1'
+    'peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1':
+        ref: 'v8.1.3'
+        commit: 'sha1-3ffccacd46053766916f087ce41d627c0b8cf2d1'
         owner_id: 18365890
         repo_id: 197176365
     'thollander/actions-comment-pull-request@v3.0.1':
