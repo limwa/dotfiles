@@ -49,7 +49,7 @@ jobs:
             I'm still computing the package changes for this update. Please hang on! :grin:
 
       - name: Merge update branch with main
-        run: git merge --ff-only origin/update_flake_lock_action
+        run: git merge --ff-only origin/update_tack_pins_lock_action
 
       - name: Create update summary
         id: update-summary
