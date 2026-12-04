@@ -30,10 +30,19 @@ jobs:
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
 
+      - name: Fail if nixpkgs is up-to-date
+        if: ${{ ! inputs.force }}
+        run: |
+          nix run github:manic-systems/tack/056d382c19034d8f17035036da280d33b684319a#tack look nixpkgs | grep -qv 'nixpkgs: unchanged'
+
+      - name: Restore initial repository state
+        run: git reset --hard HEAD
+
       - name: Update flake.lock
         id: update
         uses: limwa/update-tack-pins-lock@main
         with:
+          tack: github:manic-systems/tack/manic-systems/tack/056d382c19034d8f17035036da280d33b684319a#tack
           commit-msg: "build: update .tack/pins.lock.json"   # Commit message to be used
           pr-title: "build: update .tack/pins.lock.json" # Title of PR to be created
           pr-assignees: limwa # Assign me to the PR
