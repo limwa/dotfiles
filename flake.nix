@@ -3,8 +3,14 @@
 
   outputs =
     { self, ... }@args:
-      let inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
-      inherit (inputs) utils nixpkgs nix-index-database disko;
+    let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      inherit (inputs)
+        utils
+        nixpkgs
+        nix-index-database
+        disko
+        ;
     in
     utils.lib.mkFlakeWith
       {
