@@ -185,7 +185,6 @@
               ./modules/nixos/development/nix-lsp.nix
               ./modules/nixos/hardware/firmware.nix
               ./modules/nixos/hardware/printing.nix
-              ./modules/nixos/hardware/tlp.nix
               ./modules/nixos/virtualization/podman
               ./modules/nixos/virtualization/libvirt.nix
               #./modules/nixos/virtualization/virtualbox.nix
