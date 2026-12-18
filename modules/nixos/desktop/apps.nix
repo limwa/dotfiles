@@ -34,7 +34,7 @@
       gthumb
       imagemagick
       jetbrains-toolbox
-      jetbrains.idea
+      intellij-idea
       #ladybird
       libreoffice
       slack
