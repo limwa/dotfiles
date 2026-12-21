@@ -103,6 +103,7 @@ url = "github:NixOS/nixos-hardware"
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+patches = ["https://github.com/NixOS/nixpkgs/pull/603529", "https://github.com/NixOS/nixpkgs/pull/604080", "https://github.com/NixOS/nixpkgs/pull/605051", "https://github.com/NixOS/nixpkgs/pull/605669"]
 
 [inputs.utils]
 url = "github:limwa/nix-flake-utils"

@@ -37,6 +37,7 @@
       intellij-idea
       #ladybird
       libreoffice
+      rom
       slack
       spotify
       tableplus

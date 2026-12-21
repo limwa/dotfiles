@@ -88,7 +88,43 @@
     "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
     "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
     "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-    "lastModified": 1797460341
+    "lastModified": 1797460341,
+    "patched": {
+      "path": "/nix/store/h32q61qgcv2p4cdfsckf4mrkwkm632zk-source",
+      "narHash": "sha256-Qsh5qsnBKdnwIJ35CFGkjgBQkM0UQ9CNt7VzT2jPQJM=",
+      "lastModified": 1797460341,
+      "patches": [
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/603529",
+          "url": "https://github.com/NixOS/nixpkgs/pull/603529",
+          "file": "patches/nixpkgs/pr-603529.patch",
+          "sha256": "4598b58290ade49ef98b9215a069ec0bf8338ccd176851403202980d98dcfee0",
+          "head": "2827a21a92221e88be3c44d2db1d59c75b5cfecd"
+        },
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/604080",
+          "url": "https://github.com/NixOS/nixpkgs/pull/604080",
+          "file": "patches/nixpkgs/pr-604080.patch",
+          "sha256": "3e2def10ec4982ec95303b8235ced0a726cadd53f1ea5f3fc264bd66009df479",
+          "head": "deeda2949a3dde334a72975f9936ff1beb20ac93"
+        },
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/605051",
+          "url": "https://github.com/NixOS/nixpkgs/pull/605051",
+          "file": "patches/nixpkgs/pr-605051.patch",
+          "sha256": "42a91b48650356aa1adb25c310cc9ef4094bbbc5b41ce51b8d8bf8eea8b805aa",
+          "head": "4933ba8d909b7e1b2c96dc11b97a931ed31cc593"
+        },
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/605669",
+          "url": "https://github.com/NixOS/nixpkgs/pull/605669",
+          "file": "patches/nixpkgs/pr-605669.patch",
+          "sha256": "4230db7d6f723d575f4e7554f293879e9ef3f6c6ad10c5137aa10adbba2e34eb",
+          "head": "c0fdcfd14c9bca49417ee28cefc8c0030a72aa3e"
+        }
+      ],
+      "diff": "3e133537d67a02d88b39f3a25c35611112bec052dab9fba03428740d1b1e6664"
+    }
   },
   "utils": {
     "type": "github",
